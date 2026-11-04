@@ -63,6 +63,12 @@
         4244 # hubble server
       ];
       allowedUDPPorts = [ 8472 ]; # cilium vxlan
+      extraCommands = lib.concatMapStringsSep "\n" (
+        ip: "iptables -A nixos-fw -p tcp -s ${ip} --dport 9100 -j nixos-fw-accept"
+      ) config.settings.services.k3s.peerIPs;
+      extraStopCommands = lib.concatMapStringsSep "\n" (
+        ip: "iptables -D nixos-fw -p tcp -s ${ip} --dport 9100 -j nixos-fw-accept 2>/dev/null || true"
+      ) config.settings.services.k3s.peerIPs;
       # Must be off, not "loose": NixOS's rpfilter rule uses --validmark, so the
       # lookup for Cilium's 0x200-marked proxy replies lands in Cilium's
       # "local default dev lo" table and gets dropped (Gateway API 503s).

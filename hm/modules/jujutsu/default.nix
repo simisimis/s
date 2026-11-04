@@ -1,16 +1,34 @@
-{ lib, pkgs, config, ... }:
-let guiTools = [ pkgs.gg-jj ];
-in {
+{
+  lib,
+  pkgs,
+  config,
+  ...
+}:
+let
+  guiTools = lib.optionals (config.settings.hw.role == "workstation") [ pkgs.gg-jj ];
+in
+{
 
   config = lib.mkIf config.programs.jujutsu.enable {
-    home.packages = [ pkgs.jj-fzf pkgs.lazyjj ] ++ guiTools;
+    home.packages = [
+      pkgs.jj-fzf
+      pkgs.lazyjj
+    ]
+    ++ guiTools;
     programs.jjui.enable = true;
     programs.git.ignores = [ ".jj*" ];
     programs.jujutsu = {
       settings = {
         aliases = {
-          "l" = [ "log" "--no-pager" "--limit=6" ];
-          "s" = [ "st" "--no-pager" ];
+          "l" = [
+            "log"
+            "--no-pager"
+            "--limit=6"
+          ];
+          "s" = [
+            "st"
+            "--no-pager"
+          ];
         };
 
         template-aliases = {

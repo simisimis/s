@@ -5,11 +5,17 @@
 }:
 with pkgs;
 {
+  xdg.configFile."helix/runtime/queries/gotmpl/injections.scm".text = ''
+    ((text) @injection.content
+      (#set! injection.language "yaml")
+      (#set! injection.combined))
+  '';
   home.packages = [
     shellcheck
     bash-language-server
     dockerfile-language-server
     yaml-language-server
+    helm-ls
     vscode-json-languageserver
     prettier
     nixfmt
@@ -97,15 +103,14 @@ with pkgs;
         ];
       }
       {
-        name = "gotmpl";
-        auto-format = true;
+        name = "helm";
         language-servers = [
-          "gopls"
+          "helm_ls"
           "buffer-language-server"
         ];
         file-types = [
           "gotmpl"
-          "tpl"
+          { glob = "*.yaml.gotmpl"; }
         ];
       }
       {
@@ -179,6 +184,10 @@ with pkgs;
         config = {
           yaml.keyOrdering = false;
         };
+      };
+      helm_ls = {
+        command = "helm_ls";
+        args = [ "serve" ];
       };
       terraform = {
         command = lib.getExe terraform-ls;

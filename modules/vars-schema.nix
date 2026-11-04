@@ -76,11 +76,6 @@ with lib;
           ];
           description = "Selects hm/<role>.nix for the host's Home Manager config";
         };
-        videoDrv = mkOption {
-          default = "mesa";
-          type = with types; uniq str;
-          description = "video driver";
-        };
         wifi = mkOption {
           default = { };
           description = "set of ssids/pwds";
@@ -173,6 +168,11 @@ with lib;
             type = with types; uniq str;
             description = "Server address of k3s cluster to join to";
             default = "";
+          };
+          peerIPs = mkOption {
+            type = with types; listOf str;
+            description = "LAN IPs of other k3s nodes allowed to reach hostNetwork exporters";
+            default = [ ];
           };
         };
         vaultwarden = {

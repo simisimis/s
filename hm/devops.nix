@@ -16,7 +16,7 @@
     stern
     kubecolor
     krew
-    kubernetes-helm
+    unstable.kubernetes-helm
     unstable.helmfile
     helm-docs
     kustomize
@@ -32,7 +32,7 @@
     actionlint
     grpcurl
     xh
-    tmate
+    #tmate
     #cli
     mtr
     dust
